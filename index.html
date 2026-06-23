@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Генератор случайных идей — что посмотреть, поиграть, приготовить и чем заняться. Нажми кнопку и получи идею!">
+    <title>Генератор Идей — Реши за секунду!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Animated background particles -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- Confetti canvas overlay -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header__logo">
+                <span class="header__icon">🎲</span>
+                <h1 class="header__title">Генератор Идей</h1>
+            </div>
+            <p class="header__subtitle">Не знаешь, чем заняться? Нажми кнопку — мы решим за тебя!</p>
+        </header>
+
+        <!-- Category selector -->
+        <section class="categories" id="categories">
+            <div class="category-card active" data-category="movies">
+                <div class="category-card__icon">🎬</div>
+                <div class="category-card__label">Что посмотреть?</div>
+            </div>
+            <div class="category-card" data-category="games">
+                <div class="category-card__icon">🎮</div>
+                <div class="category-card__label">Во что поиграть?</div>
+            </div>
+            <div class="category-card" data-category="food">
+                <div class="category-card__icon">🍳</div>
+                <div class="category-card__label">Что приготовить?</div>
+            </div>
+            <div class="category-card" data-category="books">
+                <div class="category-card__icon">📚</div>
+                <div class="category-card__label">Что почитать?</div>
+            </div>
+            <div class="category-card" data-category="music">
+                <div class="category-card__icon">🎵</div>
+                <div class="category-card__label">Что послушать?</div>
+            </div>
+            <div class="category-card" data-category="activities">
+                <div class="category-card__icon">🏃</div>
+                <div class="category-card__label">Чем заняться?</div>
+            </div>
+        </section>
+
+        <!-- Result area -->
+        <section class="result-area">
+            <div class="result-display" id="result-display">
+                <div class="result-display__placeholder" id="result-placeholder">
+                    <span class="result-display__arrow">👆</span>
+                    <span>Выбери категорию и нажми кнопку!</span>
+                </div>
+                <div class="result-display__content hidden" id="result-content">
+                    <div class="result-display__emoji" id="result-emoji"></div>
+                    <div class="result-display__text" id="result-text"></div>
+                    <div class="result-display__description" id="result-description"></div>
+                </div>
+                <!-- Slot-machine animation -->
+                <div class="slot-machine hidden" id="slot-machine">
+                    <div class="slot-machine__text" id="slot-text"></div>
+                </div>
+            </div>
+
+            <button class="generate-btn" id="generate-btn">
+                <span class="generate-btn__icon">🎲</span>
+                <span class="generate-btn__text">Решить за меня!</span>
+                <div class="generate-btn__ripple"></div>
+            </button>
+
+            <button class="shuffle-btn" id="shuffle-btn">
+                <span>🔄</span> Ещё вариант
+            </button>
+        </section>
+
+        <!-- History panel -->
+        <section class="history" id="history-section">
+            <div class="history__header" id="history-toggle">
+                <h2 class="history__title">📋 История</h2>
+                <span class="history__toggle-icon">▼</span>
+            </div>
+            <div class="history__list" id="history-list">
+                <p class="history__empty" id="history-empty">Пока пусто. Нажми кнопку выше!</p>
+            </div>
+            <button class="history__clear hidden" id="history-clear">🗑️ Очистить</button>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Сделано с ❤️ для тех, кто не может выбрать</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
